@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+python-multipart>=0.0.20
+numpy>=1.23,<2
+scipy>=1.10,<2
+soundfile>=0.12
+torch==2.2.2
+torchaudio==2.2.2
+deepfilternet==0.5.6

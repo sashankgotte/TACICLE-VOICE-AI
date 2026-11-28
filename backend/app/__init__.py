@@ -1,0 +1,1 @@
+"""AURAVOX backend application."""
