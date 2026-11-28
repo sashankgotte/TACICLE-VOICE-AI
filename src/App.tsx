@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Activity, ArrowRight, AudioLines, Download, Menu, Mic, Moon,
@@ -15,7 +15,7 @@ import {
 import './App.css'
 
 const sections = ['Home', 'Technology', 'Product', 'Applications', 'Live Demo', 'Performance', 'About']
-const image = (name: string) => `/images/${name}`
+const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}`
 const MAX_AUDIO_DURATION_SECONDS = 180
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024
 
@@ -133,7 +133,7 @@ function App() {
     setDuration(null)
     setAnalysis(null)
     setError('')
-    setStatus('Audio selected — ready to process')
+    setStatus('Audio selected â€” ready to process')
     if (originalUrl) revokeObjectUrl(originalUrl)
     if (enhancedUrl) revokeObjectUrl(enhancedUrl)
     const url = URL.createObjectURL(chosen)
@@ -241,7 +241,7 @@ function App() {
       setBackendStatus('online')
       setModelStatus(service.model)
       if (!service.model.available) {
-        throw new AudioApiError('AI Model Unavailable — install the backend model dependencies and check the backend logs.', 503)
+        throw new AudioApiError('AI Model Unavailable â€” install the backend model dependencies and check the backend logs.', 503)
       }
       setStatus(service.model.loaded ? 'Preparing audio for DeepFilterNet3...' : 'Loading pretrained model and preparing audio...')
       const wavFile = await convertToWav(file)
@@ -256,7 +256,7 @@ function App() {
       setAnalysis(result)
       setModelStatus({ name: result.modelName, available: true, loaded: true, status: 'ready' })
       setBackendStatus('online')
-      setStatus(`${result.modelName} complete · ${result.durationSeconds.toFixed(1)} s audio · ${result.processingMs.toFixed(0)} ms total · ${result.inferenceMs.toFixed(0)} ms inference · RTF ${result.realTimeFactor.toFixed(3)}`)
+      setStatus(`${result.modelName} complete Â· ${result.durationSeconds.toFixed(1)} s audio Â· ${result.processingMs.toFixed(0)} ms total Â· ${result.inferenceMs.toFixed(0)} ms inference Â· RTF ${result.realTimeFactor.toFixed(3)}`)
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : 'Audio processing failed.'
       if (message.startsWith('Backend Offline')) setBackendStatus('offline')
@@ -352,7 +352,7 @@ function App() {
             <p className="hero-description">Advanced adaptive AI speech enhancement designed to preserve critical human communication where conventional noise cancellation struggles.</p>
             <div className="hero-actions">
               <button className="primary" onClick={() => scrollTo('technology')}>EXPLORE OUR TECHNOLOGY <ArrowRight size={17} /></button>
-              <button className="text-button" onClick={() => scrollTo('live-demo')}>EXPERIENCE LIVE DEMO <span>↗</span></button>
+              <button className="text-button" onClick={() => scrollTo('live-demo')}>EXPERIENCE LIVE DEMO <span>â†—</span></button>
             </div>
           </motion.div>
           <div className="hero-wave"><Waveform active compact /></div>
@@ -420,7 +420,7 @@ function App() {
               <p>Upload or record a file to send it to the connected enhancement service.</p>
               <div className={backendStatus === 'offline' ? 'error-status' : 'processing-status'} role="status">
                 {backendStatus === 'checking' ? 'Checking backend...' : backendStatus === 'offline' ? 'Backend Offline' :
-                  modelStatus?.available ? `Backend Online · ${modelStatus.loaded ? 'AI model ready' : 'AI model loads on first request'}` : 'Backend Online · AI Model Unavailable'}
+                  modelStatus?.available ? `Backend Online Â· ${modelStatus.loaded ? 'AI model ready' : 'AI model loads on first request'}` : 'Backend Online Â· AI Model Unavailable'}
               </div>
             </div>
           </div>
@@ -455,13 +455,13 @@ function App() {
               {error && <div className="error-status">{error}</div>}
               {analysis && <div className="processing-status">
                 Input SNR: {analysis.metrics.inputSnrDb === null ? 'Not Available' : `${analysis.metrics.inputSnrDb.toFixed(2)} dB`}
-                {' · '}Output SNR: {analysis.metrics.outputSnrDb === null ? 'Not Available' : `${analysis.metrics.outputSnrDb.toFixed(2)} dB`}
-                {' · '}Improvement: {analysis.metrics.snrImprovementDb === null ? 'Not Available' : `${analysis.metrics.snrImprovementDb.toFixed(2)} dB`}
-                {' · '}STOI: {analysis.metrics.stoi === null ? 'Not Available' : analysis.metrics.stoi.toFixed(3)}
-                {' · '}PESQ: {analysis.metrics.pesq === null ? 'Not Available' : analysis.metrics.pesq.toFixed(2)}
+                {' Â· '}Output SNR: {analysis.metrics.outputSnrDb === null ? 'Not Available' : `${analysis.metrics.outputSnrDb.toFixed(2)} dB`}
+                {' Â· '}Improvement: {analysis.metrics.snrImprovementDb === null ? 'Not Available' : `${analysis.metrics.snrImprovementDb.toFixed(2)} dB`}
+                {' Â· '}STOI: {analysis.metrics.stoi === null ? 'Not Available' : analysis.metrics.stoi.toFixed(3)}
+                {' Â· '}PESQ: {analysis.metrics.pesq === null ? 'Not Available' : analysis.metrics.pesq.toFixed(2)}
               </div>}
               {enhancedUrl && <div className="enhanced-player">
-                <span>ENHANCED SIGNAL · {duration === null ? 'duration unavailable' : `processed in ${duration.toFixed(0)} ms`}</span>
+                <span>ENHANCED SIGNAL Â· {duration === null ? 'duration unavailable' : `processed in ${duration.toFixed(0)} ms`}</span>
                 <Waveform active levels={enhancedWaveform} /><audio ref={enhancedPlayer} controls src={enhancedUrl} aria-label="Enhanced audio player" />
               </div>}
             </div>
@@ -543,10 +543,11 @@ function App() {
         <div><h4>Technology</h4><button onClick={() => scrollTo('technology')}>Processing</button><button onClick={() => scrollTo('performance')}>Performance</button><button onClick={() => scrollTo('live-demo')}>Live Demo</button></div>
         <div><h4>Applications</h4><button onClick={() => scrollTo('applications')}>Defence</button><button onClick={() => scrollTo('applications')}>Aerospace</button><button onClick={() => scrollTo('applications')}>Industry</button></div>
         <div><h4>Contact</h4><a href="mailto:contact@auravox.tech">contact@auravox.tech</a><span>Technology Division</span><button onClick={() => scrollTo('contact')}>Privacy Information</button></div>
-        <div className="copyright">© 2026 AURAVOX. All rights reserved.</div>
+        <div className="copyright">Â© 2026 AURAVOX. All rights reserved.</div>
       </footer>
     </div>
   )
 }
 
 export default App
+
